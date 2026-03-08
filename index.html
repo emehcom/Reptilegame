@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Snake Game</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            font-family: 'Arial', sans-serif;
+        }
+
+        .container {
+            text-align: center;
+            background: rgba(0, 0, 0, 0.8);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+        }
+
+        h1 {
+            color: #00ff00;
+            margin-bottom: 20px;
+            font-size: 2.5em;
+            text-shadow: 0 0 10px #00ff00;
+        }
+
+        .game-info {
+            display: flex;
+            justify-content: space-around;
+            margin-bottom: 20px;
+            color: white;
+            font-size: 18px;
+        }
+
+        .info-item {
+            background: rgba(0, 255, 0, 0.1);
+            padding: 10px 20px;
+            border-radius: 8px;
+            border: 2px solid #00ff00;
+        }
+
+        .info-label {
+            color: #00ff00;
+            font-weight: bold;
+        }
+
+        .info-value {
+            color: #fff;
+            font-size: 24px;
+            margin-top: 5px;
+        }
+
+        canvas {
+            border: 3px solid #00ff00;
+            background: #000;
+            display: block;
+            margin: 20px auto;
+            box-shadow: 0 0 20px #00ff00;
+        }
+
+        .mode-selector {
+            margin: 20px 0;
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .mode-btn {
+            padding: 10px 20px;
+            background: #333;
+            color: #00ff00;
+            border: 2px solid #00ff00;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+
+        .mode-btn:hover {
+            background: #00ff00;
+            color: #000;
+            transform: scale(1.05);
+        }
+
+        .mode-btn.active {
+            background: #00ff00;
+            color: #000;
+        }
+
+        .controls {
+            color: white;
+            margin-top: 20px;
+            font-size: 14px;
+        }
+
+        .controls p {
+            margin: 5px 0;
+        }
+
+        .controls kbd {
+            background: #00ff00;
+            color: #000;
+            padding: 5px 10px;
+            border-radius: 4px;
+            font-weight: bold;
+        }
+
+        .game-status {
+            color: #00ff00;
+            font-size: 20px;
+            font-weight: bold;
+            margin: 15px 0;
+            text-shadow: 0 0 10px #00ff00;
+        }
+
+        .game-status.game-over {
+            color: #ff0000;
+            text-shadow: 0 0 10px #ff0000;
+        }
+
+        .game-status.paused {
+            color: #ffff00;
+            text-shadow: 0 0 10px #ffff00;
+        }
+
+        button.start-btn {
+            padding: 15px 40px;
+            background: #00ff00;
+            color: #000;
+            border: none;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin: 10px 5px;
+        }
+
+        button.start-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 0 20px #00ff00;
+        }
+
+        button.start-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .difficulty-info {
+            color: #ffff00;
+            margin-top: 10px;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🐍 SNAKE GAME 🐍</h1>
+
+        <div class="game-info">
+            <div class="info-item">
+                <div class="info-label">Score</div>
+                <div class="info-value" id="score">0</div>
+            </div>
+            <div class="info-item">
+                <div class="info-label">Speed</div>
+                <div class="info-value" id="speed">5</div>
+            </div>
+            <div class="info-item">
+                <div class="info-label">Mode</div>
+                <div class="info-value" id="modeDisplay">Classic</div>
+            </div>
+        </div>
+
+        <div class="mode-selector">
+            <button class="mode-btn active" onclick="selectMode('classic')">Classic Mode</button>
+            <button class="mode-btn" onclick="selectMode('hard')">Hard Mode (Walls)</button>
+            <button class="mode-btn" onclick="selectMode('speed')">Speed Mode</button>
+        </div>
+
+        <div class="difficulty-info" id="difficultyInfo">
+            Classic: Standard gameplay - wrap around at edges
+        </div>
+
+        <div class="game-status" id="gameStatus"></div>
+
+        <canvas id="gameCanvas" width="400" height="400"></canvas>
+
+        <div>
+            <button class="start-btn" id="startBtn" onclick="startGame()">START GAME</button>
+            <button class="start-btn" id="pauseBtn" onclick="togglePause()" style="display:none;">PAUSE</button>
+        </div>
+
+        <div class="controls">
+            <p>Use <kbd>↑</kbd> <kbd>↓</kbd> <kbd>←</kbd> <kbd>→</kbd> or <kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> to move</p>
+            <p>Press <kbd>SPACE</kbd> to pause/resume</p>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>
